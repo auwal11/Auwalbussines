@@ -190,7 +190,7 @@ export default function Page() {
         </div>
         <div className={`hero-bottom ${motionReady ? 'motion-ready' : ''}`}>
           <p className="terminal-status" aria-live="polite">{status}</p>
-          <button className="replay-button" onClick={runReveal} type="button"><span aria-hidden="true">↻</span> Replay</button>
+          <button className="replay-button" onClick={runReveal} type="button"><span className="replay-icon" aria-hidden="true">↻</span> Replay</button>
         </div>
       </section>
 
