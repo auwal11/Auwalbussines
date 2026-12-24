@@ -54,10 +54,10 @@ h1 span, h2 span { color: var(--accent); }
 .button-primary:hover { background: #b45309; border-color: #b45309; }
 .button-outline { background: transparent; color: #111; }
 .button-outline:hover { background: #111; color: #fafaf8; }
-.portrait-wrap { position: absolute; z-index: 1; right: -6px; top: 30px; width: clamp(200px, 54vw, 400px); height: min(570px, 78%); pointer-events: none; }
-.portrait { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: top right; mix-blend-mode: normal; opacity: 0; -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 97%); mask-image: linear-gradient(to bottom, #000 65%, transparent 97%); }
+.portrait-wrap { position: absolute; z-index: 1; right: -6px; top: 30px; width: clamp(200px, 54vw, 400px); height: min(570px, 78%); pointer-events: none; mix-blend-mode: multiply; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 80%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 80%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
+.portrait { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: top right; opacity: 0; }
 .portrait-final { opacity: 0; transition: opacity .2s ease; }
-.portrait-fallback { opacity: 1; transition: opacity .2s ease; mix-blend-mode: multiply; }
+.portrait-fallback { opacity: 1; transition: opacity .2s ease; }
 .identity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-bottom { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .terminal-status, .terminal-label { font-family: 'Share Tech Mono', monospace; letter-spacing: .045em; }

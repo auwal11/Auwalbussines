@@ -64,9 +64,8 @@ export default function Page() {
         for (let x = 0; x < sampleWidth; x += 1) {
           const i = (y * sampleWidth + x) * 4
           const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2], a = pixels[i + 3]
-          const chroma = Math.max(r, g, b) - Math.min(r, g, b)
-          const brightness = (r + g + b) / 3
-          if (a > 120 && (brightness < 238 || chroma > 18) && Math.random() < 0.7) {
+          const lum = (r + g + b) / 3
+          if (a > 120 && y <= sampleHeight * 0.82 && lum < 185 && Math.random() < 0.7) {
             candidates.push({ x: imageLeft + (x / sampleWidth) * drawnWidth, y: (y / sampleHeight) * drawnHeight, delay: Math.random() * 350 })
           }
         }
@@ -120,16 +119,6 @@ export default function Page() {
         }
         context.clearRect(0, 0, width, height)
         context.drawImage(image, imageLeft, 0, drawnWidth, drawnHeight)
-        const finalPixels = context.getImageData(0, 0, canvas.width, canvas.height)
-        for (let i = 0; i < finalPixels.data.length; i += 4) {
-          const r = finalPixels.data[i], g = finalPixels.data[i + 1], b = finalPixels.data[i + 2]
-          if (r > 244 && g > 244 && b > 242 && Math.max(r, g, b) - Math.min(r, g, b) < 18) {
-            finalPixels.data[i] = 250
-            finalPixels.data[i + 1] = 250
-            finalPixels.data[i + 2] = 248
-          }
-        }
-        context.putImageData(finalPixels, 0, 0)
         setStatus('> identity verified ✓')
         setRevealed(true)
         setImageFallback(false)
