@@ -27,6 +27,7 @@ export default function Page() {
   const animationRef = useRef<number | null>(null)
   const [status, setStatus] = useState('> mapping face... 0%')
   const [revealed, setRevealed] = useState(false)
+  const [imageFallback, setImageFallback] = useState(false)
   const [motionReady, setMotionReady] = useState(false)
 
   const runReveal = useCallback(() => {
@@ -118,8 +119,20 @@ export default function Page() {
           return
         }
         context.clearRect(0, 0, width, height)
+        context.drawImage(image, imageLeft, 0, drawnWidth, drawnHeight)
+        const finalPixels = context.getImageData(0, 0, canvas.width, canvas.height)
+        for (let i = 0; i < finalPixels.data.length; i += 4) {
+          const r = finalPixels.data[i], g = finalPixels.data[i + 1], b = finalPixels.data[i + 2]
+          if (r > 244 && g > 244 && b > 242 && Math.max(r, g, b) - Math.min(r, g, b) < 18) {
+            finalPixels.data[i] = 250
+            finalPixels.data[i + 1] = 250
+            finalPixels.data[i + 2] = 248
+          }
+        }
+        context.putImageData(finalPixels, 0, 0)
         setStatus('> identity verified ✓')
         setRevealed(true)
+        setImageFallback(false)
         animationRef.current = null
       }
       setStatus('> mapping face... 0%')
@@ -127,6 +140,7 @@ export default function Page() {
     } catch {
       context.clearRect(0, 0, width, height)
       setStatus('> identity verified ✓')
+      setImageFallback(true)
       setRevealed(true)
       animationRef.current = null
     }
@@ -139,6 +153,7 @@ export default function Page() {
     const start = () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setStatus('> identity verified ✓')
+        setImageFallback(true)
         setRevealed(true)
         return
       }
@@ -185,7 +200,7 @@ export default function Page() {
           <div className="hero-actions"><a className="button button-primary" href="#portfolio">View My Work</a><a className="button button-outline" href="#">Download CV</a></div>
         </div>
         <div className="portrait-wrap" aria-label="Portrait identity reveal">
-          <img ref={portraitRef} className={`portrait ${revealed ? 'portrait-final' : ''}`} src={portraitUrl} alt="Portrait of Auwalbussines" crossOrigin="anonymous" />
+          <img ref={portraitRef} className={`portrait ${imageFallback ? 'portrait-fallback' : revealed ? 'portrait-final' : ''}`} src={portraitUrl} alt="Portrait of Auwalbussines" crossOrigin="anonymous" />
           <canvas ref={canvasRef} className="identity-canvas" aria-hidden="true" />
         </div>
         <div className={`hero-bottom ${motionReady ? 'motion-ready' : ''}`}>
